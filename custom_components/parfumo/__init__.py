@@ -148,6 +148,10 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 if p.votes.get(key):
                     lines[label] = p.votes[key]
             new = _set_lines(desc, lines, defaults)
+            # Drop vote lines a previous (possibly wrong) match left behind when this page has none.
+            for label in ("Season votes", "Occasion votes", "Type votes"):
+                if label not in lines:
+                    new = re.sub(rf"(?m)^{re.escape(label)}:[^\n]*\n?", "", new).strip()
             found = True
         if new != desc:
             await hass.services.async_call(

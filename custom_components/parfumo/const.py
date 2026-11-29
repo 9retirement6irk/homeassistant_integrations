@@ -1,7 +1,7 @@
 """Constants for the Parfumo integration."""
 
 DOMAIN = "parfumo"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 USER_AGENT = f"HomeAssistant-Parfumo/{VERSION} (+https://github.com/9retirement6irk/homeassistant_integrations)"
 MIN_INTERVAL = 2.0  # seconds between requests to Parfumo
 CACHE_SECONDS = 24 * 3600
