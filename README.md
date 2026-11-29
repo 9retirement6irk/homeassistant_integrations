@@ -68,7 +68,7 @@ data:
   save_image: true
 ```
 
-These lines are what the [Fragrance Cards](https://github.com/9retirement6irk/homeassistant) perfume cards read.
+These lines are what the [Fragrance Cards](https://github.com/9retirement6irk/homeassistant_cards) perfume cards read.
 
 ## Notes
 
