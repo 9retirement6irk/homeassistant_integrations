@@ -1,0 +1,55 @@
+search:
+  fields:
+    query:
+      required: true
+      example: Demeter Dirt
+      selector:
+        text:
+    limit:
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 20
+          mode: box
+lookup:
+  fields:
+    url:
+      example: https://www.parfumo.com/Perfumes/Demeter_Fragrance_Library/Dirt
+      selector:
+        text:
+    query:
+      example: Demeter Dirt
+      selector:
+        text:
+    save_image:
+      default: true
+      selector:
+        boolean:
+    votes:
+      default: true
+      selector:
+        boolean:
+update_todo_item:
+  fields:
+    entity_id:
+      required: true
+      selector:
+        entity:
+          domain: todo
+    item:
+      required: true
+      example: Demeter Dirt
+      selector:
+        text:
+    url:
+      selector:
+        text:
+    save_image:
+      default: true
+      selector:
+        boolean:
+    votes:
+      default: true
+      selector:
+        boolean:

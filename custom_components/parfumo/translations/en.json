@@ -1,0 +1,44 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Parfumo",
+        "description": "Looks perfumes up on Parfumo's public pages. No account needed."
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Parfumo is already set up."
+    }
+  },
+  "services": {
+    "search": {
+      "name": "Search",
+      "description": "Searches Parfumo for perfumes by name and returns the matches with their pictures.",
+      "fields": {
+        "query": { "name": "Query", "description": "Brand and perfume name." },
+        "limit": { "name": "Limit", "description": "Most matches to return." }
+      }
+    },
+    "lookup": {
+      "name": "Look up",
+      "description": "Reads one perfume from Parfumo: notes, accords, ratings, community votes and its bottle picture.",
+      "fields": {
+        "url": { "name": "Parfumo link", "description": "The perfume's Parfumo page. Leave empty to search with Query instead." },
+        "query": { "name": "Query", "description": "Brand and name; the first match is used." },
+        "save_image": { "name": "Save picture", "description": "Save the bottle picture in www/parfumo and return its /local/ path." },
+        "votes": { "name": "Community votes", "description": "Also read the season, occasion and type votes." }
+      }
+    },
+    "update_todo_item": {
+      "name": "Update todo item",
+      "description": "Looks a todo item up on Parfumo and writes Brand, Parfumo, Image, Accords, Notes, ratings and votes into its description, keeping your own lines.",
+      "fields": {
+        "entity_id": { "name": "Todo list", "description": "The list the item is on." },
+        "item": { "name": "Item", "description": "The item's name or uid." },
+        "url": { "name": "Parfumo link", "description": "Use this page instead of the item's Parfumo line or a search by its name." },
+        "save_image": { "name": "Save picture", "description": "Save the bottle picture in www/parfumo and write its /local/ path as Image." },
+        "votes": { "name": "Community votes", "description": "Also read the season, occasion and type votes." }
+      }
+    }
+  }
+}
