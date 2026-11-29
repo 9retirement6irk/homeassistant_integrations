@@ -1,0 +1,4 @@
+pytest>=8
+beautifulsoup4>=4.12.0
+aiohttp
+homeassistant>=2025.1.0

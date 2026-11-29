@@ -136,14 +136,16 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
                 "Brand": p.brand,
                 "Parfumo": p.url,
                 "Image": result["image_local"] or p.image,
-                "Accords": ", ".join(p.accords) or "unknown",
-                "Notes": ", ".join(p.notes) or "unknown",
+                "Accords": ", ".join(p.accords),
+                "Notes": ", ".join(p.notes),
                 "Parfumo score": f"{_fmt(p.rating)}/10",
                 "Longevity": f"{_fmt(p.longevity)}/10",
                 "Sillage": f"{_fmt(p.sillage)}/10",
             }
-            if not lines["Image"]:
-                del lines["Image"]
+            # Keep what the item already says when Parfumo has nothing for a line (new or sparse pages).
+            for key in ("Image", "Accords", "Notes"):
+                if not lines[key]:
+                    del lines[key]
             for key, label in (("Season", "Season votes"), ("Occasion", "Occasion votes"), ("Type", "Type votes")):
                 if p.votes.get(key):
                     lines[label] = p.votes[key]

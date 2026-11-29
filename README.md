@@ -56,7 +56,9 @@ Occasion votes: Daily 22%, Leisure 20%, Business 17%, …
 Type votes: Fresh 25%, Spicy 20%, …
 ```
 
-It uses the item's existing `Parfumo:` link if it has one, otherwise searches by the item's name. When nothing matches it writes `Parfumo: not found - …` so you can paste the right link and run it again.
+It uses the item's existing `Parfumo:` link if it has one, otherwise searches by the item's name. When nothing matches it writes `Parfumo: not found - …` so you can paste the right link and run it again. Pass `url:` to use a different page once without editing the item.
+
+If the page has no accords, notes or picture yet (new or little-known perfumes often don't), the item keeps whatever it already has for those lines instead of having them blanked. Vote lines left over from an earlier, wrong match are removed when the new page has no votes.
 
 ```yaml
 action: parfumo.update_todo_item
@@ -66,7 +68,7 @@ data:
   save_image: true
 ```
 
-These lines are what the [Fragrance Cards](https://github.com/9retirement6irk/homeassistant_cards) perfume cards read.
+These lines are what the [Fragrance Cards](https://github.com/9retirement6irk/homeassistant) perfume cards read.
 
 ## Notes
 
@@ -74,3 +76,12 @@ These lines are what the [Fragrance Cards](https://github.com/9retirement6irk/ho
 - The vote charts come from a second request in the same session as the perfume page. If Parfumo stops answering it, lookups still save everything else.
 - Parfumo's page layout can change; if lookups start coming back empty, open an issue.
 - This is an unofficial integration and is not affiliated with Parfumo.
+
+## Development
+
+```sh
+pip install -r requirements_test.txt
+pytest
+```
+
+The parser and client tests run on made-up HTML shaped like Parfumo's pages, so they need no network. The `update_todo_item` tests start a minimal Home Assistant core and are skipped when `homeassistant` isn't installed.
