@@ -1,2 +1,4 @@
 __pycache__/
 .pytest_cache/
+flipper_app/zero_remote/dist/
+flipper_app/zero_remote/.vscode/

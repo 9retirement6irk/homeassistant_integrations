@@ -77,6 +77,26 @@ These lines are what the [Fragrance Cards](https://github.com/9retirement6irk/ho
 - Parfumo's page layout can change; if lookups start coming back empty, open an issue.
 - This is an unofficial integration and is not affiliated with Parfumo.
 
+## Zero Remote (Flipper Zero)
+
+Zero Remote turns a Flipper Zero into a remote for Home Assistant over Bluetooth. The Flipper app ([`flipper_app/zero_remote`](flipper_app/zero_remote)) advertises while it's open. This integration connects to it through whichever adapter or [ESPHome Bluetooth proxy](https://esphome.io/components/bluetooth_proxy.html) hears it best, then sends it the entities you picked with their live state. The Flipper's buttons toggle lights and switches, run scenes and scripts, dim, open covers, change the temperature and more.
+
+**Install.** HACS installs only one integration per repository, and from this one it installs Parfumo. To install Zero Remote, copy `custom_components/zero_remote` into your Home Assistant `config/custom_components` folder and restart. Then build or download the Flipper app as its README describes.
+
+**Set up.**
+
+1. Open **Zero Remote** on the Flipper (Apps → Bluetooth). It shows a PIN.
+2. Home Assistant discovers it (or go to Settings → Devices & services → **Add integration** → **Zero Remote**). Enter the PIN, then pick the entities to list.
+3. Change the entities later under **Configure**. A connected Flipper updates right away.
+
+**Notes.**
+
+- Proxies must run in active mode (`bluetooth_proxy: active: true`). While the app is open, it holds one of the proxy's three connection slots.
+- If the Flipper gets unpaired, Home Assistant asks you to re-pair it with a new PIN.
+- Each entry has a **Connected** sensor.
+- The link isn't encrypted, because proxies can't do BLE pairing. A shared token stops other devices from posing as the Flipper or as Home Assistant, but anyone nearby with a sniffer can see entity names, states and button presses. Pick entities with that in mind.
+- The protocol is documented in [PROTOCOL.md](flipper_app/zero_remote/PROTOCOL.md).
+
 ## Development
 
 ```sh
@@ -84,4 +104,4 @@ pip install -r requirements_test.txt
 pytest
 ```
 
-The parser and client tests run on made-up HTML shaped like Parfumo's pages, so they need no network. The `update_todo_item` tests start a minimal Home Assistant core and are skipped when `homeassistant` isn't installed.
+The Zero Remote protocol tests compile the Flipper app's protocol code (`zr_proto.c`) with the system C compiler and run the integration's Python side against it, so they need `cc` or `gcc`. The parser and client tests run on made-up HTML shaped like Parfumo's pages, so they need no network. The `update_todo_item` tests start a minimal Home Assistant core and are skipped when `homeassistant` isn't installed.

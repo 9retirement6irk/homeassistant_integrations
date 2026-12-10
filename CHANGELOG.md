@@ -1,5 +1,9 @@
 # Changelog
 
+## Zero Remote 0.1.0 — 2026-12-10
+
+- New integration and Flipper app: control Home Assistant entities from a Flipper Zero through any Bluetooth proxy, paired with a PIN, entities picked in the options.
+
 ## 0.2.0 — 2026-11-28
 
 - `parfumo.update_todo_item` no longer overwrites an item's `Accords`, `Notes` or `Image` with `unknown` or an empty value when the Parfumo page has none of them. The item keeps what it had.
