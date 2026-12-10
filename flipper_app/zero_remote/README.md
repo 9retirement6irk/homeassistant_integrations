@@ -12,7 +12,7 @@ This app turns the Flipper Zero into a remote for Home Assistant. It advertises 
 
 ## Build
 
-It builds against official firmware 1.5.x and should also build on Momentum or Unleashed. A `.fap` only runs on the firmware API it was built for.
+It builds against official firmware 1.5.x and Unleashed. A `.fap` only runs on the firmware (and API version) it was built for, so use the build that matches yours.
 
 ```sh
 pip install ufbt
@@ -22,7 +22,7 @@ ufbt                             # dist/zero_remote.fap
 ufbt launch                      # build, install and start it over USB
 ```
 
-The `Zero Remote: build the Flipper app` GitHub Action also builds it for the release and dev SDKs. You can download the `.fap` from the run's artifacts and copy it to `apps/Bluetooth` on the SD card with qFlipper.
+The `Zero Remote: build the Flipper app` GitHub Action also builds it for official and Unleashed firmware, release and dev. You can download the `.fap` from the run's artifacts and copy it to `apps/Bluetooth` on the SD card with qFlipper.
 
 ## Notes
 
