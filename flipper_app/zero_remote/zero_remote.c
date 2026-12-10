@@ -160,7 +160,7 @@ static void zr_draw_fit(Canvas* canvas, int x, int y, const char* text, int max_
     while(len > 0) {
         len--;
         buf[len] = '\0';
-        char shown[ZR_NAME_MAX + 4];
+        char shown[sizeof(buf) + 2];
         snprintf(shown, sizeof(shown), "%s..", buf);
         if(canvas_string_width(canvas, shown) <= max_width) {
             canvas_draw_str(canvas, x, y, shown);
