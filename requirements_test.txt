@@ -2,13 +2,3 @@ pytest>=8
 beautifulsoup4>=4.12.0
 aiohttp
 homeassistant>=2025.1.0
-# Zero Remote: Home Assistant's bluetooth integration and its libraries
-bleak
-bleak-retry-connector
-bluetooth-adapters
-bluetooth-auto-recovery
-bluetooth-data-tools
-dbus-fast
-habluetooth
-aiousbwatcher
-pyserial

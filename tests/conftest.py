@@ -18,21 +18,12 @@ try:
 except ImportError:
     HAS_HA = False
     # A bare package, so `from .const import …` works but __init__.py (which needs HA) is not run.
-    ZR = ROOT / "custom_components" / "zero_remote"
-    for name, path in (
-        ("custom_components", ROOT / "custom_components"),
-        ("custom_components.parfumo", PKG),
-        ("custom_components.zero_remote", ZR),
-    ):
+    for name, path in (("custom_components", ROOT / "custom_components"), ("custom_components.parfumo", PKG)):
         mod = types.ModuleType(name)
         mod.__path__ = [str(path)]
         sys.modules[name] = mod
-    for pkg, path, subs in (
-        ("parfumo", PKG, ("const", "parser", "client")),
-        ("zero_remote", ZR, ("const", "protocol", "actions")),
-    ):
-        for sub in subs:
-            spec = importlib.util.spec_from_file_location(f"custom_components.{pkg}.{sub}", path / f"{sub}.py")
-            mod = importlib.util.module_from_spec(spec)
-            sys.modules[spec.name] = mod
-            spec.loader.exec_module(mod)
+    for sub in ("const", "parser", "client"):
+        spec = importlib.util.spec_from_file_location(f"custom_components.parfumo.{sub}", PKG / f"{sub}.py")
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = mod
+        spec.loader.exec_module(mod)

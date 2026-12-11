@@ -2,7 +2,7 @@
 
 DOMAIN = "parfumo"
 VERSION = "0.2.0"
-USER_AGENT = f"HomeAssistant-Parfumo/{VERSION} (+https://github.com/9retirement6irk/homeassistant_integrations)"
+USER_AGENT = f"HomeAssistant-Parfumo/{VERSION} (+https://github.com/9retirement6irk/homeassistant_parfumo)"
 MIN_INTERVAL = 2.0  # seconds between requests to Parfumo
 CACHE_SECONDS = 24 * 3600
 IMAGE_SUBDIR = ("www", "parfumo")

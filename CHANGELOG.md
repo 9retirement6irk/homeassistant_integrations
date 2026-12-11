@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Zero Remote moved to its own repository, [homeassistant_flipper](https://github.com/9retirement6irk/homeassistant_flipper), so HACS can install it.
+
 ## Zero Remote 0.1.0 — 2026-12-10
 
 - New integration and Flipper app: control Home Assistant entities from a Flipper Zero through any Bluetooth proxy, paired with a PIN, entities picked in the options.
